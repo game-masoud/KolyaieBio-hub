@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="امیرمسعود کلیائی | KolyaieBio">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#1E355A"/>
+      <stop offset="65%" stop-color="#12233E"/>
+      <stop offset="100%" stop-color="#0C182B"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DFC488"/>
+      <stop offset="50%" stop-color="#C5A059"/>
+      <stop offset="100%" stop-color="#9A7836"/>
+    </linearGradient>
+    <linearGradient id="goldSubtle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C5A059" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#C5A059" stop-opacity="0.08"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Base Circle -->
+  <circle cx="120" cy="120" r="118" fill="url(#bgGrad)"/>
+
+  <!-- Fine Academic Double Ring -->
+  <circle cx="120" cy="120" r="108" fill="none" stroke="url(#goldGrad)" stroke-width="1.4" opacity="0.65"/>
+  <circle cx="120" cy="120" r="101" fill="none" stroke="url(#goldSubtle)" stroke-width="0.9"/>
+
+  <!-- Subtle Geometric DNA / Cellular Arc Motif -->
+  <g fill="none" stroke="#C5A059" stroke-width="0.9" opacity="0.16">
+    <path d="M52 162 Q120 112 188 162"/>
+    <path d="M52 78 Q120 128 188 78"/>
+    <line x1="78" y1="146" x2="78" y2="94"/>
+    <line x1="162" y1="146" x2="162" y2="94"/>
+  </g>
+
+  <!-- Top & Bottom Diamond Accents -->
+  <polygon points="120,16 124,20 120,24 116,20" fill="#C5A059" opacity="0.85"/>
+  <polygon points="120,216 124,220 120,224 116,220" fill="#C5A059" opacity="0.85"/>
+
+  <!-- Clean Editorial Monogram: KB -->
+  <text x="120" y="132"
+        text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="74"
+        font-weight="600"
+        letter-spacing="4"
+        fill="url(#goldGrad)">KB</text>
+
+  <!-- Subtle Rule -->
+  <line x1="86" y1="152" x2="154" y2="152" stroke="#C5A059" stroke-width="1" opacity="0.55"/>
+
+  <!-- Minimal Subtitle -->
+  <text x="120" y="173"
+        text-anchor="middle"
+        font-family="system-ui, -apple-system, 'Segoe UI', sans-serif"
+        font-size="11.5"
+        font-weight="600"
+        letter-spacing="2.8"
+        fill="#E2E8F0"
+        opacity="0.82">BIOLOGY</text>
+</svg>

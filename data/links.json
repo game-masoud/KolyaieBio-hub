@@ -1,0 +1,140 @@
+{
+  "site": {
+    "url": "https://kolyaiebio.ir",
+    "defaultTheme": "dark",
+    "footerText": "© امیرمسعود کلیائی | KolyaieBio",
+    "domainLabel": "kolyaiebio.ir"
+  },
+  "profile": {
+    "name": "امیرمسعود کلیائی",
+    "nameSuffix": "زیست‌شناسی کنکور",
+    "handle": "@KolyaieBio",
+    "tagline": "کتاب‌شناسیِ زیست | کامل برای نهایی، بی‌نقص برای کنکور",
+    "bio": "دانشجوی پزشکی ایران • مؤلف و ویراستار زیست کنکور",
+    "avatar": "./assets/images/avatar.jpg",
+    "avatarAlt": "امیرمسعود کلیائی — زیست‌شناسی کنکور"
+  },
+  "primaryLinks": {
+    "sectionTitle": "شبکه‌های ارتباطی اصلی",
+    "items": [
+      {
+        "id": "aparat",
+        "title": "کانال آپارات",
+        "handle": "aparat.com/kolyaiebio",
+        "badge": "ویدیوها",
+        "subtitle": "تحلیل‌های ویدیویی و تدریس زیست‌شناسی (بدون نیاز به فیلترشکن)",
+        "url": "https://www.aparat.com/kolyaiebio",
+        "icon": "aparat",
+        "featured": true
+      },
+      {
+        "id": "telegram",
+        "title": "کانال تلگرام",
+        "handle": "@KolyaieBio",
+        "subtitle": "جزوه‌ها، کتاب‌نوشته‌ها و تحلیل تست‌های زیست کنکور",
+        "url": "https://t.me/KolyaieBio",
+        "icon": "telegram",
+        "featured": true
+      },
+      {
+        "id": "instagram",
+        "title": "صفحه اینستاگرام",
+        "handle": "@kolyaiebio",
+        "subtitle": "نکات سریع و کالبدشکافی شکل‌های کتاب درسی",
+        "url": "https://www.instagram.com/kolyaiebio",
+        "icon": "instagram"
+      },
+      {
+        "id": "youtube",
+        "title": "کانال یوتیوب",
+        "handle": "@kolyaiebio",
+        "subtitle": "تدریس‌های جامع و تحلیل خط‌به‌خط کتاب درسی",
+        "url": "https://www.youtube.com/@kolyaiebio",
+        "icon": "youtube"
+      }
+    ]
+  },
+  "resourceCategories": {
+    "sectionTitle": "دسترسی سریع به محتواها",
+    "categories": [
+      {
+        "id": "handouts",
+        "title": "جزوه‌ها و کتاب‌نوشته‌ها",
+        "subtitle": "نمونه جزوه‌های درسنامه، شکل‌شناسی و قیدنامه",
+        "icon": "book",
+        "defaultOpen": true,
+        "items": [
+          {
+            "title": "بانک تحلیل شکل‌های زیست‌شناسی",
+            "subtitle": "بررسی موشکافانه و خط‌به‌خط تصاویر کتاب درسی در کانال تلگرام",
+            "badge": "رایگان",
+            "url": "https://t.me/KolyaieBio"
+          },
+          {
+            "title": "کتاب‌نوشته‌های پایه‌های دهم، یازدهم و دوازدهم",
+            "subtitle": "نسخه‌های به‌روزشده منطبق با آخرین چاپ کتاب درسی",
+            "badge": "جدید",
+            "url": "https://t.me/KolyaieBio"
+          },
+          {
+            "title": "خلاصه قیدها و اصطلاحات پرتکرار کنکور",
+            "subtitle": "مرور سریع قبل از آزمون‌های آزمایشی",
+            "badge": "به‌زودی",
+            "disabled": true
+          }
+        ]
+      },
+      {
+        "id": "final-exam",
+        "title": "جمع‌بندی امتحان نهایی",
+        "subtitle": "پک‌های تشریحی، بارم‌بندی و تحلیل سوالات",
+        "icon": "award",
+        "defaultOpen": false,
+        "items": [
+          {
+            "title": "مجموعه سوالات تشریحی فصل‌به‌فصل",
+            "subtitle": "همراه با پاسخنامه دقیق مطابق کلید رسمی در تلگرام",
+            "badge": "رایگان",
+            "url": "https://t.me/KolyaieBio"
+          },
+          {
+            "title": "ویدیوهای جمع‌بندی امتحان نهایی",
+            "subtitle": "مرور نکات کلیدی و سوالات پرتکرار در آپارات بدون نیاز به فیلترشکن",
+            "badge": "به‌زودی",
+            "disabled": true
+          }
+        ]
+      },
+      {
+        "id": "exam-analysis",
+        "title": "تحلیل آزمون‌ها",
+        "subtitle": "تحلیل ویدیویی و متنی آزمون‌های آزمایشی و کنکور",
+        "icon": "chart",
+        "defaultOpen": false,
+        "items": [
+          {
+            "title": "تحلیل ویدیویی تست‌های زیست در آپارات",
+            "subtitle": "کالبدشکافی سوالات و دام‌های آموزشی طراح بدون فیلترشکن",
+            "badge": "جدید",
+            "url": "https://www.aparat.com/kolyaiebio"
+          },
+          {
+            "title": "آرشیو تحلیل آزمون‌های آزمایشی",
+            "subtitle": "بررسی تست‌های منتخب و نکات ترکیبی هر مرحله در تلگرام",
+            "badge": "",
+            "url": "https://t.me/KolyaieBio"
+          }
+        ]
+      }
+    ]
+  },
+  "contactCard": {
+    "sectionTitle": "کلاس‌ها و همکاری",
+    "eyebrow": "همکاری آموزشی و مشاوره",
+    "title": "کلاس‌ها و همکاری مدارس / مؤسسات",
+    "subtitle": "هماهنگی کلاس‌ها، مشاوره و همکاری با مدارس و مؤسسات",
+    "handle": "@KolyaieBio_Admin",
+    "cta": "ارتباط در تلگرام",
+    "url": "https://t.me/KolyaieBio_Admin"
+  }
+}
