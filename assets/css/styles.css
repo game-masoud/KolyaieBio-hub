@@ -643,22 +643,32 @@ body {
 .resource-list {
   display: flex;
   flex-direction: column;
-  padding: 4px 12px 12px;
+  padding: 4px 10px 11px;
   gap: 7px;
   border-top: 1px solid var(--border-subtle);
 }
 
 .resource-item {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 11px 13px;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 10px;
   border-radius: var(--radius-sm);
   background-color: var(--bg-panel);
   border: 1px solid transparent;
   text-decoration: none;
   color: inherit;
   transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.18s var(--ease-out);
+}
+
+.resource-dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background-color: var(--accent-gold);
+  opacity: 0.9;
 }
 
 .resource-item:hover {
@@ -688,10 +698,10 @@ body {
 .resource-title {
   flex: 1;
   min-width: 0;
-  font-size: 0.87rem;
+  font-size: 0.815rem;
   font-weight: 600;
   color: var(--text-primary);
-  line-height: 1.45;
+  line-height: 1.48;
 }
 
 .gold-badge {
@@ -749,6 +759,16 @@ body {
   border-color: rgba(15, 30, 54, 0.18);
 }
 
+.resource-item.is-disabled .resource-dot {
+  background-color: #C5A059;
+  opacity: 0.54;
+}
+
+[data-theme="light"] .resource-item.is-disabled .resource-dot {
+  background-color: #8E7D5B;
+  opacity: 0.65;
+}
+
 .resource-subtitle {
   margin: 2px 0 0;
   font-size: 0.76rem;
@@ -760,6 +780,7 @@ body {
   flex-shrink: 0;
   width: 16px;
   height: 16px;
+  margin-top: 2px;
   color: var(--text-subtle);
   display: inline-flex;
   align-items: center;

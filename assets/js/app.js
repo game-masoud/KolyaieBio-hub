@@ -280,6 +280,8 @@
           bindComingSoon(row, href);
         }
 
+        row.appendChild(el("span", "resource-dot"));
+
         var body = el("div", "resource-body");
         var tRow = el("div", "resource-title-row");
         tRow.appendChild(el("span", "resource-title", res.title || ""));
@@ -368,7 +370,7 @@
 
     card.appendChild(footer);
 
-    if (contact.portfolioUrl && contact.portfolioCta) {
+    if (contact.portfolioEnabled !== false && contact.portfolioUrl && contact.portfolioCta) {
       var pHref = safeUrl(contact.portfolioUrl);
       var pBtn = el("a", "contact-secondary-cta");
       pBtn.href = pHref;
