@@ -46,7 +46,12 @@
       '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></svg>',
     send:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-      '<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>'
+      '<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>',
+    fileDown:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>' +
+      '<polyline points="14 2 14 8 20 8"/>' +
+      '<path d="M12 18v-6M9.5 15.5 12 18l2.5-2.5"/></svg>'
   };
 
   var PERSIAN_DIGITS = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
@@ -147,8 +152,15 @@
     }
 
     var bioEl = document.getElementById("profile-bio");
-    if (bioEl && profile && profile.bio) {
-      bioEl.textContent = profile.bio;
+    if (bioEl && profile) {
+      if (Array.isArray(profile.bioLines) && profile.bioLines.length > 0) {
+        bioEl.textContent = "";
+        profile.bioLines.forEach(function (line) {
+          bioEl.appendChild(el("span", "bio-line", line));
+        });
+      } else if (profile.bio) {
+        bioEl.textContent = profile.bio;
+      }
     }
 
     var footerCopy = document.getElementById("footer-copy");
@@ -186,12 +198,15 @@
       if (item.badge) {
         titleRow.appendChild(el("span", "gold-badge", item.badge));
       }
+      body.appendChild(titleRow);
+
       if (item.handle) {
+        var handleRow = el("div", "link-handle-row");
         var handle = el("span", "link-handle", item.handle);
         handle.dir = "ltr";
-        titleRow.appendChild(handle);
+        handleRow.appendChild(handle);
+        body.appendChild(handleRow);
       }
-      body.appendChild(titleRow);
 
       if (item.subtitle) {
         body.appendChild(el("p", "link-subtitle", item.subtitle));
@@ -309,9 +324,7 @@
     mount.textContent = "";
 
     var href = safeUrl(contact.url);
-    var card = el("a", "contact-card");
-    card.href = href;
-    bindComingSoon(card, href);
+    var card = el("div", "contact-card");
 
     if (contact.eyebrow) {
       var eyebrow = el("div", "contact-eyebrow");
@@ -332,12 +345,25 @@
       footer.appendChild(handle);
     }
 
-    var cta = el("span", "contact-cta");
+    var cta = el("a", "contact-cta");
+    cta.href = href;
+    bindComingSoon(cta, href);
     cta.appendChild(iconNode("send"));
     cta.appendChild(document.createTextNode(contact.cta || "ارسال پیام"));
     footer.appendChild(cta);
 
     card.appendChild(footer);
+
+    if (contact.portfolioUrl && contact.portfolioCta) {
+      var pHref = safeUrl(contact.portfolioUrl);
+      var pBtn = el("a", "contact-secondary-cta");
+      pBtn.href = pHref;
+      bindComingSoon(pBtn, pHref);
+      pBtn.appendChild(iconNode("fileDown"));
+      pBtn.appendChild(document.createTextNode(contact.portfolioCta));
+      card.appendChild(pBtn);
+    }
+
     mount.appendChild(card);
   }
 
