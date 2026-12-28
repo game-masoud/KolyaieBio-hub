@@ -51,7 +51,11 @@
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>' +
       '<polyline points="14 2 14 8 20 8"/>' +
-      '<path d="M12 18v-6M9.5 15.5 12 18l2.5-2.5"/></svg>'
+      '<path d="M12 18v-6M9.5 15.5 12 18l2.5-2.5"/></svg>',
+    copy:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>' +
+      '<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'
   };
 
   var PERSIAN_DIGITS = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
@@ -276,8 +280,6 @@
           bindComingSoon(row, href);
         }
 
-        row.appendChild(el("span", "resource-dot"));
-
         var body = el("div", "resource-body");
         var tRow = el("div", "resource-title-row");
         tRow.appendChild(el("span", "resource-title", res.title || ""));
@@ -290,7 +292,11 @@
           body.appendChild(el("p", "resource-subtitle", res.subtitle));
         }
         row.appendChild(body);
-        if (!isDisabled) {
+        if (isDisabled) {
+          var spacer = el("span", "resource-arrow resource-arrow-spacer");
+          spacer.setAttribute("aria-hidden", "true");
+          row.appendChild(spacer);
+        } else {
           row.appendChild(iconNode("arrowLeft", "resource-arrow"));
         }
 
@@ -340,9 +346,17 @@
 
     var footer = el("div", "contact-footer");
     if (contact.handle) {
-      var handle = el("span", "contact-handle", contact.handle);
-      handle.dir = "ltr";
-      footer.appendChild(handle);
+      var handleBtn = el("button", "contact-handle contact-handle-btn");
+      handleBtn.type = "button";
+      handleBtn.dir = "ltr";
+      handleBtn.setAttribute("aria-label", "کپی آیدی " + contact.handle);
+      handleBtn.title = "کپی آیدی";
+      handleBtn.appendChild(iconNode("copy", "handle-copy-icon"));
+      handleBtn.appendChild(el("span", "", contact.handle));
+      handleBtn.addEventListener("click", function () {
+        copyText(contact.handle, "آیدی کپی شد");
+      });
+      footer.appendChild(handleBtn);
     }
 
     var cta = el("a", "contact-cta");
@@ -408,21 +422,24 @@
     return ok;
   }
 
+  function copyText(text, successMsg) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(
+        function () { showToast(successMsg); },
+        function () {
+          showToast(fallbackCopy(text) ? successMsg : "امکان کپی خودکار وجود نداشت");
+        }
+      );
+    } else {
+      showToast(fallbackCopy(text) ? successMsg : "امکان کپی خودکار وجود نداشت");
+    }
+  }
+
   function initUtilities() {
     var copyBtn = document.getElementById("copy-link-btn");
     if (copyBtn) {
       copyBtn.addEventListener("click", function () {
-        var url = getShareUrl();
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(url).then(
-            function () { showToast("لینک صفحه با موفقیت کپی شد"); },
-            function () {
-              showToast(fallbackCopy(url) ? "لینک صفحه با موفقیت کپی شد" : "امکان کپی خودکار وجود نداشت");
-            }
-          );
-        } else {
-          showToast(fallbackCopy(url) ? "لینک صفحه با موفقیت کپی شد" : "امکان کپی خودکار وجود نداشت");
-        }
+        copyText(getShareUrl(), "لینک صفحه با موفقیت کپی شد");
       });
     }
 
